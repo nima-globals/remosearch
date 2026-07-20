@@ -1500,7 +1500,13 @@ function renderSidebarList(){
     const active = marketSelectedSymbol === c.symbol ? " active" : "";
     return `<div class="sideCoinRow${active}" data-symbol="${escHtml(c.symbol)}">
       <div class="sideCoinTop">
-        <img class="sideCoinLogo" src="${escHtml(c.logo)}" alt="" onerror="this.style.visibility='hidden'"/>
+      <img
+        class="sideCoinLogo"
+        src="${escHtml(c.logo)}"
+        alt=""
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      <span class="letterAvatar sideCoinLetter">${escHtml(c.symbol).charAt(0).toUpperCase()}</span>
         <div class="sideCoinNames">
           <span class="sideCoinFa">${escHtml(c.faName || c.name)}</span>
           <span class="sideCoinSym">${escHtml(c.symbol)}</span>
