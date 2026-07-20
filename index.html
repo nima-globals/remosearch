@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Remosearch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#060C1A" />
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="noise"></div>
+    <div class="vignette"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="gridLines"></div>
+  </div>
+
+  <header class="topbar glass" role="banner">
+    <div class="brand">
+      <div class="brandPulse" aria-hidden="true">
+        <div class="brandDot"></div>
+        <div class="brandRing"></div>
+      </div>
+      <div class="brandText">
+        <div class="brandTitle">Remosearch</div>
+        <div class="brandSub" id="greet">—</div>
+      </div>
+    </div>
+
+    <div class="stats" id="statsBar" role="status" aria-label="اطلاعات سیستم">
+      <div class="statGroup market" data-stat="market">
+        <div class="stat" title="قیمت تتر (تومان)">
+          <div class="statLabel">USDT<span class="liveDot" id="marketLiveDot" aria-hidden="true"></span></div>
+          <div class="statValue mono" id="statUsdt">…</div>
+        </div>
+        <div class="statDivider" aria-hidden="true"></div>
+        <div class="stat" title="قیمت بیت‌کوین (تومان)">
+          <div class="statLabel">BTC</div>
+          <div class="statValue mono" id="statBtc">…</div>
+        </div>
+      </div>
+      <div class="statGroup" data-stat="time">
+        <div class="stat" title="ساعت ایران">
+          <div class="statLabel">IR</div>
+          <div class="statValue mono" id="timeIR">--:--:--</div>
+        </div>
+        <div class="statDivider" aria-hidden="true"></div>
+        <div class="stat" title="UTC">
+          <div class="statLabel">UTC</div>
+          <div class="statValue mono" id="timeUTC">--:--:--</div>
+        </div>
+      </div>
+      <div class="statGroup" data-stat="date">
+        <div class="stat" title="تاریخ شمسی">
+          <div class="statLabel">شمسی</div>
+          <div class="statValue" id="dateShamsi">—</div>
+        </div>
+        <div class="statDivider" aria-hidden="true"></div>
+        <div class="stat" title="تاریخ میلادی">
+          <div class="statLabel">میلادی</div>
+          <div class="statValue" id="dateGreg">—</div>
+        </div>
+      </div>
+      <div class="statGroup" data-stat="ping">
+        <div class="stat" title="پینگ ایران">
+          <div class="statLabel">Ping IR</div>
+          <div class="statValue mono" id="pingIR">…</div>
+        </div>
+        <div class="statDivider" aria-hidden="true"></div>
+        <div class="stat" title="پینگ گلوبال">
+          <div class="statLabel">Global</div>
+          <div class="statValue mono" id="pingGoogle">…</div>
+        </div>
+      </div>
+      <div class="statGroup" data-stat="ip">
+        <div class="stat" title="کشور">
+          <div class="statLabel">Country</div>
+          <div class="statValue" id="ipCountry">…</div>
+        </div>
+        <div class="statDivider" aria-hidden="true"></div>
+        <div class="stat ip" title="آی پی شما">
+          <div class="statLabel">IP</div>
+          <div class="statValue mono" id="ipVal">…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbarActions">
+      <button id="marketBtn" class="topBtn marketTopBtn" title="بازار کریپتو" aria-label="باز کردن بازار کریپتو">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </button>
+      <button id="calendarBtn" class="topBtn" title="تقویم" aria-label="باز کردن تقویم">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </button>
+      <button class="topBtn" id="settingsBtn" title="تنظیمات" aria-label="باز کردن تنظیمات">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+
+      <button class="topBtn mobileMenu" id="mobileMenuBtn" title="منو" aria-label="منوی موبایل" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobileDrawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawerContent glass">
+      <div class="drawerHeader">
+        <span class="drawerTitle">پنل‌ها</span>
+        <button class="topBtn" id="drawerClose" aria-label="بستن منو">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawerPanels" id="drawerPanels"></div>
+    </div>
+  </div>
+
+  <main class="viewport" role="main">
+
+    <aside class="rail left glass" aria-label="پنل چپ">
+      <div class="tabBar" id="leftTabs" role="tablist">
+        <button class="tab active" data-pane="notes" role="tab" aria-selected="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          نوت‌ها
+        </button>
+        <button class="tab" data-pane="worldclock" role="tab" aria-selected="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ساعت‌ها
+        </button>
+        <button class="tab" data-pane="todo" role="tab" aria-selected="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          چک‌لیست
+        </button>
+        <button class="tab" data-pane="devtools" role="tab" aria-selected="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Dev Tools
+        </button>
+      </div>
+
+      <div class="tabPane active" id="pane-notes" role="tabpanel">
+        <div class="railHead">
+          <div class="railActions">
+            <button class="btn iconOnly" id="exportNotesBtn" type="button" title="خروجی JSON" aria-label="خروجی نوت‌ها">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <label class="btn iconOnly fileBtn" title="ورودی JSON" aria-label="ورودی نوت‌ها">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <input id="importNotesFile" type="file" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+        <form id="noteForm" class="noteForm">
+          <textarea id="noteInput" rows="2" placeholder="نوت جدید…" aria-label="متن نوت"></textarea>
+          <div class="railBar">
+            <button class="btn primary sm" type="submit" aria-label="افزودن نوت">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              افزودن
+            </button>
+            <button class="btn danger ghost sm" id="clearNotesBtn" type="button" aria-label="پاک کردن همه نوت‌ها">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </form>
+        <div id="notesList" class="list compactScroll" role="list"></div>
+      </div>
+
+      <div class="tabPane" id="pane-worldclock" role="tabpanel">
+        <div class="clockGrid" id="clockGrid"></div>
+      </div>
+
+      <div class="tabPane" id="pane-todo" role="tabpanel">
+        <form id="todoForm" class="todoForm">
+          <input id="todoInput" type="text" placeholder="کار جدید…" aria-label="کار جدید" />
+          <button class="btn primary iconOnly" type="submit" aria-label="افزودن">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="btn ghost danger iconOnly" id="clearDoneBtn" type="button" title="حذف انجام‌شده‌ها" aria-label="پاک کردن انجام‌شده‌ها">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </form>
+        <div class="todoMeta">
+          <span class="todoCountBadge"><span id="todoCount">0</span> آیتم</span>
+          <button class="btn ghost sm" id="toggleDoneBtn" type="button">نمایش/مخفی ✓</button>
+        </div>
+        <div id="todoList" class="list compactScroll" role="list"></div>
+      </div>
+
+      <div class="tabPane" id="pane-devtools" role="tabpanel">
+        <div class="devScroll compactScroll">
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Epoch
+            </div>
+            <div class="devRow">
+              <span class="devLabel">Unix now</span>
+              <span class="devVal mono" id="epochNow" title="کلیک برای کپی">—</span>
+            </div>
+            <div class="devInputRow">
+              <input class="devInput mono" id="epochIn" type="text" placeholder="timestamp یا ISO date…" />
+              <button class="btn primary sm" id="epochConvertBtn" type="button">→</button>
+            </div>
+            <div class="devResult" id="epochResult"></div>
+          </div>
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Base64
+            </div>
+            <textarea class="devTextarea" id="b64Input" placeholder="متن یا base64…" rows="2"></textarea>
+            <div class="devBtnRow">
+              <button class="btn sm" id="b64EncBtn" type="button">Encode</button>
+              <button class="btn sm" id="b64DecBtn" type="button">Decode</button>
+            </div>
+            <div class="devResult mono small" id="b64Result"></div>
+          </div>
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              Color
+            </div>
+            <div class="devInputRow">
+              <input type="color" id="colorPicker" value="#06ffa5" class="colorPick" />
+              <input class="devInput mono" id="colorHexIn" type="text" placeholder="#rrggbb" value="#06ffa5" />
+            </div>
+            <div class="devResult" id="colorResult"></div>
+          </div>
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              JWT Decode
+            </div>
+            <textarea class="devTextarea" id="jwtInput" placeholder="eyJ…" rows="2"></textarea>
+            <button class="btn sm" id="jwtDecBtn" type="button">Decode</button>
+            <div class="devResult mono small" id="jwtResult"></div>
+          </div>
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              URL Encode
+            </div>
+            <textarea class="devTextarea" id="urlEncInput" placeholder="متن…" rows="2"></textarea>
+            <div class="devBtnRow">
+              <button class="btn sm" id="urlEncBtn" type="button">Encode</button>
+              <button class="btn sm" id="urlDecBtn" type="button">Decode</button>
+            </div>
+            <div class="devResult mono small" id="urlEncResult"></div>
+          </div>
+
+          <div class="devSection">
+            <div class="devSectionHead">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              System
+            </div>
+            <div class="sysGrid" id="sysGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+
+    <section class="center" aria-label="مرکز">
+      <section class="hero" aria-label="جستجو">
+        <div class="welcomeText">
+          <div class="welcomeTitle">خوش <span class="accent">اومدی</span>.</div>
+          <div class="welcomeSub">جایی برای شروع سریع، بدون شلوغ‌کاری اضافی.</div>
+        </div>
+        <form id="searchForm" class="search" autocomplete="off" role="search" aria-label="جستجو">
+          <div class="searchIconWrap" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <input id="searchInput" type="search" placeholder="جستجو یا لینک… (Enter)" aria-label="باکس جستجو" />
+          <button class="chip" type="button" id="engineBtn" aria-label="تغییر موتور جستجو">Google</button>
+          <button class="go" type="submit" aria-label="جستجو">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="mini glass" aria-label="پنل‌های مرکزی">
+        <div class="tabBar" id="centerTabs" role="tablist">
+          <button class="tab active" data-pane="dockpanel" role="tab" aria-selected="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dock
+          </button>
+          <button class="tab" data-pane="quicklinks" role="tab" aria-selected="false">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Quick Links
+          </button>
+        </div>
+
+        <div class="tabPane active" id="pane-dockpanel" role="tabpanel">
+          <div class="miniHead">
+            <div class="miniActions">
+              <button class="btn primary sm" id="addSiteBtn" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                افزودن
+              </button>
+              <button class="btn sm" id="resetSitesBtn" type="button">ریست</button>
+            </div>
+          </div>
+          <div id="sitesList" class="sitesList compactScroll" role="list"></div>
+        </div>
+
+        <div class="tabPane" id="pane-quicklinks" role="tabpanel">
+          <div class="quickGrid" id="quickGrid" role="list"></div>
+        </div>
+      </section>
+
+      <button id="openManageSites" style="display:none" aria-hidden="true"></button>
+    </section>
+
+    <aside class="rail right glass marketRail" aria-label="پنل راست - بازار کریپتو">
+
+      <div class="marketRailHead">
+        <div class="marketRailTitle">
+          <span>بازار کریپتو</span>
+          <span class="marketLive sm" id="sideMarketLive"><span class="liveDot" aria-hidden="true"></span>زنده</span>
+        </div>
+        <button class="btn iconOnly sm" id="sideMarketExpand" type="button" title="نمای کامل" aria-label="باز کردن نمای کامل بازار">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+        </button>
+      </div>
+
+      <div class="marketModeSwitch sm" id="sideMarketModeSwitch" role="tablist" aria-label="واحد قیمت">
+        <button class="modeBtn active" data-mode="irt" type="button">تومان</button>
+        <button class="modeBtn" data-mode="rls" type="button">ریال</button>
+        <button class="modeBtn" data-mode="usdt" type="button">تتر</button>
+      </div>
+
+      <div class="marketSearchWrap sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="sideMarketSearch" type="text" placeholder="جستجوی ارز…" autocomplete="off" />
+      </div>
+
+      <div class="marketRailPinned compactScroll" id="sideMarketPinned"></div>
+
+      <div class="marketRailListWrap compactScroll" id="sideMarketListWrap">
+        <div class="marketRailList" id="sideMarketList"></div>
+        <div class="marketLoading sm" id="sideMarketLoading">
+          <div class="spinner"></div>
+          در حال بارگذاری…
+        </div>
+        <div class="marketEmpty sm hidden" id="sideMarketEmpty">چیزی پیدا نشد.</div>
+        <div class="marketErrorBox sm hidden" id="sideMarketErrorBox">
+          اتصال برقرار نشد. <button class="btn sm" id="sideMarketRetryBtn" type="button">تلاش مجدد</button>
+        </div>
+      </div>
+
+      <div class="marketRailFooter" id="sideMarketUpdated">در حال دریافت…</div>
+      <div class="marketRailSource">منبع: <a href="https://nobitex.ir" target="_blank" rel="noopener noreferrer">nobitex.ir</a></div>
+    </aside>
+  </main>
+
+  <nav class="dockWrap" aria-label="داک سریع">
+    <div id="dock" class="dockBar" role="list"></div>
+  </nav>
+
+  <div class="settingsWrap" id="settingsWrap" aria-hidden="true" role="dialog" aria-modal="true" aria-label="تنظیمات">
+    <div class="settingsPanel glass">
+      <div class="settingsPanelHead">
+        <span>تنظیمات</span>
+        <button class="topBtn" id="settingsClose" aria-label="بستن تنظیمات">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="settingsScroll compactScroll">
+        <div class="settingsSection">
+          <div class="settingsSectionLabel">ویجت‌ها</div>
+          <label class="toggle"><span>نوت‌ها</span>       <input type="checkbox" data-widget="notes"      checked /><span class="slider"></span></label>
+          <label class="toggle"><span>ساعت جهانی</span>   <input type="checkbox" data-widget="worldclock" checked /><span class="slider"></span></label>
+          <label class="toggle"><span>چک‌لیست</span>      <input type="checkbox" data-widget="todo"       checked /><span class="slider"></span></label>
+          <label class="toggle"><span>Dev Tools</span>    <input type="checkbox" data-widget="devtools"   checked /><span class="slider"></span></label>
+          <label class="toggle"><span>Dock Panel</span>   <input type="checkbox" data-widget="dockpanel"  checked /><span class="slider"></span></label>
+          <label class="toggle"><span>Quick Links</span>  <input type="checkbox" data-widget="quicklinks" checked /><span class="slider"></span></label>
+        </div>
+        <div class="settingsSection">
+          <div class="settingsSectionLabel">نوار اطلاعات</div>
+          <label class="toggle"><span>قیمت لحظه‌ای بازار</span> <input type="checkbox" data-stat="market" checked /><span class="slider"></span></label>
+          <label class="toggle"><span>ساعت IR / UTC</span>  <input type="checkbox" data-stat="time" checked /><span class="slider"></span></label>
+          <label class="toggle"><span>تاریخ</span>          <input type="checkbox" data-stat="date" checked /><span class="slider"></span></label>
+          <label class="toggle"><span>Ping</span>           <input type="checkbox" data-stat="ping" checked /><span class="slider"></span></label>
+          <label class="toggle"><span>IP / Country</span>   <input type="checkbox" data-stat="ip"   checked /><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modalWrap" id="modalWrap" aria-hidden="true">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <h3 id="modalTitle">Site</h3>
+        <button class="topBtn" id="modalClose" aria-label="بستن">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="siteForm" class="siteForm">
+        <input type="hidden" id="siteId" />
+        <div class="row"><label for="siteName">نام</label><input id="siteName" type="text" placeholder="مثلاً GitHub" required autocomplete="off" /></div>
+        <div class="row"><label for="siteUrl">آدرس</label><input id="siteUrl" type="url" placeholder="https://example.com" required autocomplete="off" /></div>
+        <div class="row"><label for="siteTint">رنگ (اختیاری)</label><input id="siteTint" type="text" placeholder="#7C3AED" autocomplete="off" /></div>
+        <div class="modalBar">
+          <button class="btn primary" type="submit">ذخیره</button>
+          <button class="btn ghost" id="siteCancel" type="button">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="calendarModal" class="calendarModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="تقویم">
+    <div class="calendarContainer glass">
+      <div class="calendarHeader">
+        <button id="calPrevMonth" class="calNavBtn" aria-label="ماه قبل">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="calHeaderCenter">
+          <select id="calTypeSwitch" class="calTypeSwitch" aria-label="نوع تقویم">
+            <option value="shamsi">شمسی</option>
+            <option value="miladi">میلادی</option>
+          </select>
+          <div id="calMonthYear" class="calMonthYear" aria-live="polite"></div>
+        </div>
+        <button id="calNextMonth" class="calNavBtn" aria-label="ماه بعد">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="calWeekdays" id="calWeekdays" aria-hidden="true"></div>
+      <div class="calDays" id="calDays" role="grid"></div>
+      <div class="calFooter">
+        <button id="calToday" class="calTodayBtn">برو به امروز</button>
+        <button id="calClose" class="calCloseBtn" aria-label="بستن تقویم">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="marketModal" class="marketModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بازار کریپتو">
+    <div class="marketContainer glass">
+
+      <div class="marketHeader">
+        <div class="marketTitleWrap">
+          <div class="marketTitleRow">
+            <span class="marketTitle">بازار کریپتو</span>
+            <span class="marketLive" id="marketLive"><span class="liveDot" aria-hidden="true"></span>زنده</span>
+          </div>
+          <span class="marketUpdated" id="marketUpdated">در حال دریافت اطلاعات…</span>
+          <span class="marketSource">منبع: <a href="https://nobitex.com" target="_blank" rel="noopener noreferrer">nobitex.com</a></span>
+        </div>
+        <div class="marketHeadActions">
+          <div class="marketModeSwitch" id="marketModeSwitch" role="tablist" aria-label="واحد قیمت">
+            <button class="modeBtn active" data-mode="irt" type="button">تومان</button>
+            <button class="modeBtn" data-mode="rls" type="button">ریال</button>
+            <button class="modeBtn" data-mode="usdt" type="button">تتر</button>
+          </div>
+          <button class="topBtn" id="marketClose" aria-label="بستن بازار">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="marketPinnedRow compactScroll" id="marketPinnedRow"></div>
+
+      <div class="marketSearchRow">
+        <div class="marketSearchWrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="marketSearch" type="text" placeholder="جستجوی ارز (نام یا نماد)…" autocomplete="off" />
+        </div>
+        <div class="marketFilterChips" id="marketFilterChips" role="tablist">
+          <button class="fchip active" data-filter="all" type="button">همه</button>
+          <button class="fchip" data-filter="gainers" type="button">پُررشدترین</button>
+          <button class="fchip" data-filter="losers" type="button">پُرافت‌ترین</button>
+        </div>
+      </div>
+
+      <div class="marketBody" id="marketBody">
+
+        <div class="marketListCol">
+          <div class="marketListHead">
+            <span>ارز</span>
+            <span class="mlRange">بازه روزانه</span>
+            <span class="mlPrice">قیمت</span>
+            <span class="mlChange">تغییر ۲۴س</span>
+          </div>
+          <div class="marketListWrap compactScroll" id="marketListWrap">
+            <div class="marketList" id="marketList"></div>
+            <div class="marketLoading" id="marketLoading">
+              <div class="spinner"></div>
+              در حال بارگذاری بازار…
+            </div>
+            <div class="marketEmpty hidden" id="marketEmpty">چیزی پیدا نشد.</div>
+            <div class="marketErrorBox hidden" id="marketErrorBox">
+              اتصال به سرور بازار برقرار نشد. <button class="btn sm" id="marketRetryBtn" type="button">تلاش مجدد</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="marketDetail" id="marketDetail">
+          <button class="marketDetailBack" id="marketDetailBack" type="button" aria-label="بازگشت به فهرست">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6" transform="rotate(180 12 12)"/></svg>
+            بازگشت
+          </button>
+          <div class="marketDetailEmpty" id="marketDetailEmpty">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            یک ارز را از فهرست انتخاب کنید
+          </div>
+          <div class="marketDetailContent hidden" id="marketDetailContent">
+            <div class="mdHead">
+              <div class="mdLogo" id="mdLogo"></div>
+              <div class="mdNameWrap">
+                <div class="mdName" id="mdName">—</div>
+                <div class="mdSymbol mono" id="mdSymbol">—</div>
+              </div>
+            </div>
+            <div class="mdPriceRow">
+              <span class="mdPrice mono" id="mdPrice">—</span>
+              <span class="mdChange" id="mdChange">—</span>
+            </div>
+            <div class="mdChartWrap" id="mdChartWrap"></div>
+            <div class="mdRangeWrap">
+              <div class="mdRangeLabels">
+                <span id="mdDayLow">—</span>
+                <span class="mdRangeTitle">بازه امروز</span>
+                <span id="mdDayHigh">—</span>
+              </div>
+              <div class="mdRangeTrack" id="mdRangeTrack"></div>
+            </div>
+            <div class="mdStatsGrid" id="mdStatsGrid"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="copyright" aria-label="کپی‌رایت">
+    <a href="https://NimaEbrahimi.ir" target="_blank" rel="noopener noreferrer">© NimaEbrahimi.ir</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
